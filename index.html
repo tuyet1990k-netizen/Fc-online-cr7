@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC Online M - 1 Player</title>
+
+<style>
+  body {
+    margin: 0;
+    text-align: center;
+    background: #0b6623;
+    color: white;
+    font-family: Arial;
+  }
+  canvas {
+    background: #2ecc71;
+    border: 2px solid white;
+    margin-top: 10px;
+    touch-action: none;
+  }
+</style>
+</head>
+
+<body>
+<h3>⚽ FC Online M - 1 Gi-lê</h3>
+<p>Chạm màn hình để sút</p>
+<canvas id="game" width="300" height="420"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let ballY = 300;
+let shooting = false;
+let score = 0;
+
+function drawGoal() {
+  ctx.fillStyle = "white";
+  ctx.fillRect(90, 30, 120, 15);
+}
+
+function drawPlayer() {
+  ctx.fillStyle = "blue";
+  ctx.fillRect(135, 320, 30, 60);
+}
+
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(150, ballY, 8, 0, Math.PI * 2);
+  ctx.fillStyle = "black";
+  ctx.fill();
+}
+
+function drawScore() {
+  ctx.fillStyle = "white";
+  ctx.font = "16px Arial";
+  ctx.fillText("Bàn thắng: " + score, 10, 20);
+}
+
+function gameLoop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  drawGoal();
+  drawPlayer();
+  drawBall();
+  drawScore();
+
+  if (shooting) {
+    ballY -= 6;
+  }
+
+  if (ballY < 45) {
+    score++;
+    ballY = 300;
+    shooting = false;
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+canvas.addEventListener("touchstart", () => {
+  if (!shooting) shooting = true;
+});
+
+gameLoop();
+</script>
+</body>
+</html>
